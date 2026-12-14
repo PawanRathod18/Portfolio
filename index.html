@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pawan Rathod — AI / ML Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <meta name="description" content="Pawan Rathod — final-year Computer Science student building calibrated ML systems with SHAP explainability. ChurnIQ, Carbonyx.">
+<meta property="og:title" content="Pawan Rathod — AI / ML Engineer">
+<meta property="og:description" content="Calibrated models, explainable predictions, shipped end to end.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080b14">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="css/site.css?v=1">
+</head>
+
+<body>
+    <!-- Ambient Drifting Nebula Orbs -->
+    <div class="nebula-orb one"></div>
+    <div class="nebula-orb two"></div>
+    <div class="nebula-orb three"></div>
+
+    <!-- Cosmic Starfield + 3D Wireframe Globe Canvas -->
+    <canvas id="neural-canvas"></canvas>
+    <!-- Cursor Stardust Sparkle Canvas -->
+    <canvas id="cursor-spark-canvas"></canvas>
+
+    <!-- Default Local Audio File (Drop 'interstellar.mp3' in the same folder as index.html) -->
+    <audio id="custom-bg-audio" src="intersteller.mp3?v=1" loop preload="none"></audio>
+
+    <!-- Top Navigation Header -->
+    <header class="top-nav">
+        <div class="px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Brand + Mini Avatar -->
+            <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="navigateTo('overview')">
+                <div id="header-avatar-slot"
+                    class="w-9 h-9 rounded-full border border-amber-400/85 bg-amber-500/15 flex items-center justify-center overflow-hidden text-xs font-bold text-amber-300 shadow-[0_0_16px_rgba(255,140,46,0.35)]">
+                    PR
+                </div>
+                <div>
+                    <div
+                        class="text-sm font-extrabold tracking-tight text-white leading-none flex items-center gap-1.5">
+                        <span>Pawan Rathod</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+                    </div>
+                    <div class="text-[10px] font-mono-tech text-amber-300/85 mt-1 tracking-wider uppercase">AI / ML
+                        Systems</div>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation Pills -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-950/35 px-2 py-1.5 rounded-xl border border-amber-400/15"
+                id="desktop-nav">
+                <button class="nav-pill active" data-page="overview" onclick="navigateTo('overview')">Overview</button>
+                <button class="nav-pill" data-page="systems" onclick="navigateTo('systems')">Systems</button>
+                <button class="nav-pill" data-page="philosophy" onclick="navigateTo('philosophy')">Philosophy</button>
+                <button class="nav-pill" data-page="stack" onclick="navigateTo('stack')">Stack</button>
+                <button class="nav-pill" data-page="credentials"
+                    onclick="navigateTo('credentials')">Credentials</button>
+                <button class="nav-pill" data-page="contact" onclick="navigateTo('contact')">Contact</button>
+            </nav>
+
+            <!-- Right Controls: Speaker Icon + Hire Me -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button id="audio-toggle-btn" aria-label="Toggle background music" class="speaker-btn" onclick="toggleAudio()" title="Toggle Soundtrack"
+                    aria-label="Toggle Soundtrack">
+                    <svg id="speaker-icon-on" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="speaker-icon-off" style="display:none;" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+                <button class="btn-cinema !py-2 !px-4 !text-xs" onclick="navigateTo('contact')">Hire Me</button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Strip -->
+        <div class="flex md:hidden items-center gap-1.5 px-4 py-2 overflow-x-auto border-t border-amber-500/15"
+            id="mobile-nav">
+            <button class="nav-pill active !text-xs !py-1.5 !px-3" data-page="overview"
+                onclick="navigateTo('overview')">Overview</button>
+            <button class="nav-pill !text-xs !py-1.5 !px-3" data-page="systems"
+                onclick="navigateTo('systems')">Systems</button>
+            <button class="nav-pill !text-xs !py-1.5 !px-3" data-page="philosophy"
+                onclick="navigateTo('philosophy')">Philosophy</button>
+            <button class="nav-pill !text-xs !py-1.5 !px-3" data-page="stack"
+                onclick="navigateTo('stack')">Stack</button>
+            <button class="nav-pill !text-xs !py-1.5 !px-3" data-page="credentials"
+                onclick="navigateTo('credentials')">Credentials</button>
+            <button class="nav-pill !text-xs !py-1.5 !px-3" data-page="contact"
+                onclick="navigateTo('contact')">Contact</button>
+        </div>
+    </header>
+
+    <!-- Main SPA Stage -->
+    <main class="spa-stage">
+        <!-- ==================== 01. OVERVIEW ==================== -->
+        <section id="page-overview" class="spa-page active">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16 reveal-stagger">
+                <div class="lg:col-span-7 space-y-7">
+                    <div
+                        class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-amber-500/12 border border-amber-400/35 text-xs font-mono-tech text-amber-300">
+                        <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+                        OPEN TO AI / ML INTERNSHIPS &amp; FULL-TIME ROLES · '27
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.1] text-white">
+                        Aspiring <span class="text-cinema-shimmer">AI / ML Engineer</span> Building Production-Ready
+                        Systems.
+                    </h1>
+
+                    <p class="text-base sm:text-[1.08rem] text-slate-300 leading-relaxed max-w-2xl">
+                        Final-year B.Tech CSE (AI &amp; ML) undergraduate at <strong
+                            class="text-amber-300 font-semibold">G H Raisoni University, Nagpur</strong>, actively seeking <strong
+                            class="text-white font-semibold">AI / ML Engineer internships and full-time
+                            opportunities</strong>. I specialize in turning raw tabular and satellite datasets into
+                        calibrated predictive models, SHAP explainability engines, and low-latency ML inference
+                        services.
+                    </p>
+
+                    <!-- Primary Recruiter CTA Row -->
+                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                        <button class="btn-cinema" onclick="openResumeModal()">
+                            <span>View &amp; Download Resume</span>
+                        </button>
+                        <button class="btn-ghost" onclick="navigateTo('systems')">
+                            <span>Inspect 04 Systems</span>
+                        </button>
+                        <button class="btn-ghost !px-5" onclick="copyEmailAddress()">
+                            <span>Copy Email</span>
+                        </button>
+                    </div>
+
+                    <!-- Recruiter Quick-Facts Strip -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3">
+                        <div class="gold-flow p-5">
+                            <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                                class="corner-spark bl"></span><span class="corner-spark br"></span>
+                            <div class="text-[11px] font-mono-tech text-slate-400 uppercase">Education</div>
+                            <div class="text-base font-bold text-white mt-1.5">G H Raisoni University</div>
+                            <div class="text-xs text-amber-300 mt-1">7.6 CGPA · Class of '27</div>
+                        </div>
+                        <div class="gold-flow p-5">
+                            <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                                class="corner-spark bl"></span><span class="corner-spark br"></span>
+                            <div class="text-[11px] font-mono-tech text-slate-400 uppercase">Best Benchmark</div>
+                            <div class="text-base font-bold text-white mt-1.5">0.842 ROC-AUC</div>
+                            <div class="text-xs text-amber-300 mt-1">74.3% High-Risk Recall</div>
+                        </div>
+                        <div class="gold-flow p-5">
+                            <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                                class="corner-spark bl"></span><span class="corner-spark br"></span>
+                            <div class="text-[11px] font-mono-tech text-slate-400 uppercase">Shipped Systems</div>
+                            <div class="text-base font-bold text-white mt-1.5">04 Full-Stack</div>
+                            <div class="text-xs text-amber-300 mt-1">59 REST Endpoints</div>
+                        </div>
+                        <div class="gold-flow p-5">
+                            <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                                class="corner-spark bl"></span><span class="corner-spark br"></span>
+                            <div class="text-[11px] font-mono-tech text-slate-400 uppercase">Availability</div>
+                            <div class="text-base font-bold text-white mt-1.5">Immediate</div>
+                            <div class="text-xs text-emerald-300 mt-1">Remote / Hybrid / On-Site</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Astrolabe Portrait Medallion -->
+                <div class="lg:col-span-5 flex flex-col items-center relative">
+                    <div class="astrolabe-wrap float-slow">
+                        <div class="astro-ring-outer"><span class="astro-satellite"></span></div>
+                        <div class="astro-ring-inner"></div>
+                        <div class="portrait-medallion" id="hero-portrait-slot">
+                            <img src="image.webp?v=1" alt="Pawan Rathod"
+                                onerror="this.style.display='none'" />
+                            <div class="text-center px-5" id="portrait-fallback-badge">
+                                <div
+                                    class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-orange-500/30 to-amber-400/20 border border-amber-400/60 flex items-center justify-center text-3xl font-extrabold text-amber-200">
+                                    PR
+                                </div>
+                                <div class="text-xs font-mono-tech text-amber-300 tracking-wider uppercase mt-3">PAWAN
+                                    RATHOD</div>
+                                <div class="text-[11px] text-slate-400 mt-1">AI / ML Engineer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-5 text-center space-y-1">
+                        <div class="text-xs font-mono-tech text-amber-300">B.TECH CSE (AI &amp; ML) · G H RAISONI UNIVERSITY</div>
+                        <div class="text-xs text-slate-400">Nagpur, Maharashtra · Ready to Relocate Anywhere in India
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Telemetry Marquee -->
+            <div class="gold-flow py-4 px-5 mb-16 marquee-wrap">
+                <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                    class="corner-spark bl"></span><span class="corner-spark br"></span>
+                <div class="overflow-hidden">
+                    <div class="marquee-track font-mono-tech text-xs text-amber-200/90">
+                        <span>◆ XGBOOST + ISOTONIC CALIBRATION (0.842 AUC)</span>
+                        <span>◆ SHAP EXPLAINABILITY &amp; FEATURE ATTRIBUTION</span>
+                        <span>◆ FASTAPI + DOCKER MICROSERVICES (59 ENDPOINTS)</span>
+                        <span>◆ SENTINEL-2 MULTISPECTRAL CARBON MODELING</span>
+                        <span>◆ INVEST BLUE-CARBON &amp; MARINE TELEMETRY</span>
+                        <span>◆ SHA-256 CRYPTOGRAPHIC AUDIT LEDGERS</span>
+                        <span>◆ XGBOOST + ISOTONIC CALIBRATION (0.842 AUC)</span>
+                        <span>◆ SHAP EXPLAINABILITY &amp; FEATURE ATTRIBUTION</span>
+                        <span>◆ FASTAPI + DOCKER MICROSERVICES (59 ENDPOINTS)</span>
+                        <span>◆ SENTINEL-2 MULTISPECTRAL CARBON MODELING</span>
+                        <span>◆ INVEST BLUE-CARBON &amp; MARINE TELEMETRY</span>
+                        <span>◆ SHA-256 CRYPTOGRAPHIC AUDIT LEDGERS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Value Proposition & Quick Navigation Portal Cards -->
+            <div class="mb-16">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+                    <div>
+                        <div class="text-xs font-mono-tech text-orange-400 uppercase mb-1.5">PORTFOLIO ARCHITECTURE
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">What I bring</h2>
+                    </div>
+                    <span class="text-xs font-mono-tech text-slate-400">03 CORE COMPETENCY DOMAINS</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal-stagger">
+                    <div class="gold-flow p-8 cursor-pointer flex flex-col justify-between"
+                        onclick="navigateTo('systems')">
+                        <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                            class="corner-spark bl"></span><span class="corner-spark br"></span>
+                        <div>
+                            <div class="text-xs font-mono-tech text-orange-400 mb-3">01 / PREDICTIVE &amp; GEOSPATIAL ML
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Models I build end to end</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                                From raw tabular logs and Sentinel-2 satellite imagery to calibrated gradient-boosted
+                                models, TreeSHAP explanations, and containerized REST inference APIs.
+                            </p>
+                        </div>
+                        <span class="text-xs font-mono-tech text-amber-300">Explore 04 Systems →</span>
+                    </div>
+
+                    <div class="gold-flow p-8 cursor-pointer flex flex-col justify-between"
+                        onclick="navigateTo('stack')">
+                        <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                            class="corner-spark bl"></span><span class="corner-spark br"></span>
+                        <div>
+                            <div class="text-xs font-mono-tech text-orange-400 mb-3">02 / INTERACTIVE TECH ORBIT</div>
+                            <h3 class="text-xl font-bold text-white mb-3">My stack</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                                Inspect my production toolkit across Python, scikit-learn, SHAP, FastAPI, SQLAlchemy, Docker,
+                                Rasterio, and InVEST mapped directly to deployed projects.
+                            </p>
+                        </div>
+                        <span class="text-xs font-mono-tech text-amber-300">Launch Solar Orbit →</span>
+                    </div>
+
+                    <div class="gold-flow p-8 cursor-pointer flex flex-col justify-between"
+                        onclick="navigateTo('credentials')">
+                        <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                            class="corner-spark bl"></span><span class="corner-spark br"></span>
+                        <div>
+                            <div class="text-xs font-mono-tech text-orange-400 mb-3">03 / ACADEMICS &amp; DSA</div>
+                            <h3 class="text-xl font-bold text-white mb-3">CS fundamentals</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                                B.Tech CSE (AI &amp; ML) at G H Raisoni University (GHRUA), Nagpur — 7.6 CGPA. DSA
+                                practice in Python &amp; C++, committed publicly on GitHub, plus ML and GIS credentials.
+                            </p>
+                        </div>
+                        <span class="text-xs font-mono-tech text-amber-300">Verify Credentials →</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recruiter Quick-Scan Summary Banner -->
+            <div class="gold-flow p-8 sm:p-9">
+                <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                    class="corner-spark bl"></span><span class="corner-spark br"></span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-3">
+                        <div class="text-xs font-mono-tech text-amber-300 uppercase">HIRING &amp; INTERNSHIP READINESS
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Available now</h3>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Whether your team needs an <strong class="text-white">AI / ML Intern</strong> or <strong
+                                class="text-white">Junior Machine Learning Engineer</strong> to build feature pipelines,
+                            train and calibrate tabular or geospatial models, and ship explainable inference endpoints,
+                            I bring tested code and clear engineering discipline.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3.5">
+                        <button class="btn-cinema w-full" onclick="navigateTo('contact')">Schedule an Interview</button>
+                        <button class="btn-ghost w-full" onclick="openResumeModal()">Preview ATS Resume</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 02. SYSTEMS ==================== -->
+        <section id="page-systems" class="spa-page">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="space-y-2.5">
+                    <div class="text-xs font-mono-tech text-orange-400 tracking-wider uppercase">SHIPPED AI &amp; DATA
+                        ENGINEERING SYSTEMS</div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">What I've shipped</h2>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Every system is engineered around <strong class="text-amber-300">Problem → Architecture →
+                            Quantified Impact</strong>. Click <span class="text-amber-300 font-semibold">Inspect
+                            Architecture &amp; Live API Sandbox</span> on any card to examine its 4-stage pipeline, key
+                        engineering trade-off, and live <code class="text-orange-300">POST /predict</code> JSON
+                        simulator.
+                    </p>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-2.5" id="project-filters">
+                    <button class="filter-pill active" onclick="filterProjects('all', this)">All Systems (04)</button>
+                    <button class="filter-pill" onclick="filterProjects('ml', this)">Predictive ML</button>
+                    <button class="filter-pill" onclick="filterProjects('geo', this)">Geospatial AI</button>
+                    <button class="filter-pill" onclick="filterProjects('backend', this)">Backend &amp;
+                        Security</button>
+                </div>
+            </div>
+
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 reveal-stagger"></div>
+
+            <!-- Benchmark Summary Strip -->
+            <div class="gold-flow p-7 sm:p-8">
+                <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                    class="corner-spark bl"></span><span class="corner-spark br"></span>
+                <div class="text-xs font-mono-tech text-orange-400 uppercase mb-5">CROSS-SYSTEM ENGINEERING METRICS
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="space-y-2">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white">0.842</div>
+                        <div class="text-xs font-mono-tech text-amber-300">PEAK ROC-AUC SCORE</div>
+                        <div class="metric-bar-track">
+                            <div class="metric-bar-fill" style="width: 84.2%;"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 pt-0.5">Isotonic-calibrated logistic regression on
+                            imbalanced churn data</p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white">&lt; 45 ms</div>
+                        <div class="text-xs font-mono-tech text-amber-300">P95 INFERENCE LATENCY</div>
+                        <div class="metric-bar-track">
+                            <div class="metric-bar-fill" style="width: 92%;"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 pt-0.5">Including real-time TreeSHAP feature attribution
+                            payload</p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white">23 APIs</div>
+                        <div class="text-xs font-mono-tech text-amber-300">RESTFUL ENDPOINTS</div>
+                        <div class="metric-bar-track">
+                            <div class="metric-bar-fill" style="width: 88%;"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 pt-0.5">Typed Pydantic v2 schemas &amp; async SQLAlchemy
+                            persistence</p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white">10m / px</div>
+                        <div class="text-xs font-mono-tech text-amber-300">SATELLITE RESOLUTION</div>
+                        <div class="metric-bar-track">
+                            <div class="metric-bar-fill" style="width: 95%;"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 pt-0.5">Sentinel-2 L2A multispectral NDVI/NDWI carbon
+                            estimation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 03. PHILOSOPHY ==================== -->
+        <section id="page-philosophy" class="spa-page">
+            <div class="mb-12 space-y-2.5">
+                <div class="text-xs font-mono-tech text-orange-400 tracking-wider uppercase">ENGINEERING PRINCIPLES
+                    &amp; METHODOLOGY</div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">How I build a model</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    High validation accuracy in a Jupyter notebook means very little if probabilities are uncalibrated,
+                    spatial leakage inflates metrics, or stakeholders cannot audit why a model triggered an alert.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 reveal-stagger">
+                <div class="gold-flow p-8 flex flex-col justify-between">
+                    <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                        class="corner-spark bl"></span><span class="corner-spark br"></span>
+                    <div>
+                        <div class="text-xs font-mono-tech text-amber-300 mb-2.5">PRINCIPLE 01</div>
+                        <h3 class="text-xl font-bold text-white mb-3.5">Calibrated Probabilities Over Raw Accuracy</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Real-world decisions depend on trustworthy risk probabilities rather than arbitrary 0.50
+                            cutoffs. I apply Isotonic Regression and cost-sensitive threshold tuning (τ = 0.30) to
+                            maximize recall where false negatives carry high business cost.
+                        </p>
+                    </div>
+                    <div
+                        class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs font-mono-tech text-amber-200">
+                        Impact: Brier Score reduced by 19% on ChurnIQ
+                    </div>
+                </div>
+
+                <div class="gold-flow p-8 flex flex-col justify-between">
+                    <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                        class="corner-spark bl"></span><span class="corner-spark br"></span>
+                    <div>
+                        <div class="text-xs font-mono-tech text-amber-300 mb-2.5">PRINCIPLE 02</div>
+                        <h3 class="text-xl font-bold text-white mb-3.5">Every prediction is explained</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Every prediction returned by my REST services ships with instance-level TreeSHAP feature
+                            attributions so retention teams and environmental auditors can verify the exact drivers
+                            behind every score.
+                        </p>
+                    </div>
+                    <div
+                        class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs font-mono-tech text-amber-200">
+                        Latency: Sub-45ms TreeSHAP per API request
+                    </div>
+                </div>
+
+                <div class="gold-flow p-8 flex flex-col justify-between">
+                    <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                        class="corner-spark bl"></span><span class="corner-spark br"></span>
+                    <div>
+                        <div class="text-xs font-mono-tech text-amber-300 mb-2.5">PRINCIPLE 03</div>
+                        <h3 class="text-xl font-bold text-white mb-3.5">No data leakage, validated inputs</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            All scalers and encoders are encapsulated inside scikit-learn Pipelines, validated via
+                            strict Pydantic v2 schemas, and packaged inside multi-stage Docker images for deterministic
+                            parity.
+                        </p>
+                    </div>
+                    <div
+                        class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs font-mono-tech text-amber-200">
+                        Parity: 100% deterministic train/serve artifacts
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-Stage ML Lifecycle Blueprint -->
+            <div class="gold-flow p-8 sm:p-9 mb-12">
+                <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                    class="corner-spark bl"></span><span class="corner-spark br"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="text-xs font-mono-tech text-orange-400 uppercase">END-TO-END WORKFLOW</div>
+                    <span class="text-[11px] font-mono-tech text-emerald-300 flex items-center gap-1.5"><span
+                            class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> DETERMINISTIC
+                        PIPELINE</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-6">How I build a model, in four steps</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div
+                        class="pipeline-stage-card p-5 rounded-xl bg-slate-900/65 border border-amber-400/20 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono-tech text-amber-300">STAGE 01</span>
+                            <span class="text-xs font-mono-tech text-orange-400">→</span>
+                        </div>
+                        <div class="font-bold text-white text-base">Spatial &amp; Tabular Ingestion</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Automated schema checks, spatial block
+                            splitting to prevent geographic leakage, and Sentinel-2 cloud masking.</p>
+                    </div>
+                    <div
+                        class="pipeline-stage-card p-5 rounded-xl bg-slate-900/65 border border-amber-400/20 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono-tech text-amber-300">STAGE 02</span>
+                            <span class="text-xs font-mono-tech text-orange-400">→</span>
+                        </div>
+                        <div class="font-bold text-white text-base">Domain Feature Synthesis</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Spectral vegetation/moisture indices (NDVI,
+                            NDWI), behavioral velocity ratios, and out-of-fold encoders.</p>
+                    </div>
+                    <div
+                        class="pipeline-stage-card p-5 rounded-xl bg-slate-900/65 border border-amber-400/20 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono-tech text-amber-300">STAGE 03</span>
+                            <span class="text-xs font-mono-tech text-orange-400">→</span>
+                        </div>
+                        <div class="font-bold text-white text-base">Ensemble &amp; Calibration</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Gradient boosting &amp; random forest hyperparameter
+                            tuning paired with Isotonic probability calibration.</p>
+                    </div>
+                    <div
+                        class="pipeline-stage-card p-5 rounded-xl bg-slate-900/65 border border-amber-400/20 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono-tech text-amber-300">STAGE 04</span>
+                            <span class="text-xs font-mono-tech text-emerald-400">✓ LIVE</span>
+                        </div>
+                        <div class="font-bold text-white text-base">FastAPI &amp; Audit Telemetry</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Async REST endpoints, SHAP payload enrichment,
+                            SHA-256 report hashing, and Docker deployment.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Validation Discipline Checklist -->
+            <div class="gold-flow p-8 sm:p-9">
+                <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                    class="corner-spark bl"></span><span class="corner-spark br"></span>
+                <div class="text-xs font-mono-tech text-amber-300 uppercase mb-4">PRE-DEPLOYMENT VERIFICATION CHECKLIST
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-slate-300">
+                    <div class="p-4 rounded-xl bg-slate-900/55 border border-amber-400/15">
+                        <strong class="text-white block mb-1">✓ Stratified &amp; Spatial Group Cross-Validation</strong>
+                        Prevents target distribution drift and geographic autocorrelation from inflating offline
+                        validation metrics.
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/55 border border-amber-400/15">
+                        <strong class="text-white block mb-1">✓ Edge-Case &amp; Null Payload Fuzz Testing</strong>
+                        Pytest suites verify graceful handling of missing sensor bands, out-of-range inputs, and
+                        malformed JSON.
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/55 border border-amber-400/15">
+                        <strong class="text-white block mb-1">✓ Probability Calibration &amp; Brier Score
+                            Auditing</strong>
+                        Reliability diagrams and Brier loss checks ensure predicted risk probabilities correspond to
+                        true empirical frequencies.
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/55 border border-amber-400/15">
+                        <strong class="text-white block mb-1">✓ Immutable Inference &amp; Artifact Lineage</strong>
+                        Version-pinned model binaries, serialized preprocessing pipelines, and SHA-256 audit hashes
+                        guarantee full reproducibility.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 04. STACK (3D SOLAR SYSTEM) ==================== -->
+        <section id="page-stack" class="spa-page">
+            <div class="mb-10 space-y-2.5">
+                <div class="text-xs font-mono-tech text-orange-400 tracking-wider uppercase">KEPLERIAN TECH SOLAR SYSTEM
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">My stack</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    Hover over any orbiting technology planet to pause its trajectory; <strong
+                        class="text-amber-300">click any planet or the central AI / ML star</strong> to inspect how it
+                    is applied in my shipped systems.
+                </p>
+            </div>
+
+            <div class="gold-flow p-6 sm:p-7 mb-12">
+                <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                    class="corner-spark bl"></span><span class="corner-spark br"></span>
+
+                <!-- Solar System Viewport -->
+                <div class="solar-stage" id="solar-stage">
+                    <canvas id="solar-fx-canvas"></canvas>
+                    <div class="solar-corona"></div>
+
+                    <div class="orbit-ring-vis" id="orbit-ring-1" style="width: 230px; height: 188px;"></div>
+                    <div class="orbit-ring-vis" id="orbit-ring-2" style="width: 370px; height: 302px;"></div>
+                    <div class="orbit-ring-vis" id="orbit-ring-3" style="width: 500px; height: 408px;"></div>
+
+                    <!-- Central AI / ML Star -->
+                    <div class="solar-sun" onclick="selectPlanet('aiml')" title="Inspect Core AI / ML Foundation">
+                        <span>AI / ML</span>
+                        <span class="text-[9px] font-mono-tech opacity-85">CORE STAR</span>
+                    </div>
+
+                    <!-- Dynamic Planets Container -->
+                    <div id="solar-planets-layer"></div>
+
+                    <div
+                        class="absolute top-3.5 right-4 z-20 px-2.5 py-1 rounded-full bg-slate-950/65 border border-amber-400/25 text-[10px] font-mono-tech text-amber-300 pointer-events-none">
+                        09 PRODUCTION MODULES · HOVER OR CLICK PLANET
+                    </div>
+                </div>
+
+                <!-- Inspect Card Positioned Cleanly Below the Solar System -->
+                <div id="solar-telemetry-hud"
+                    class="mt-6 p-6 rounded-2xl bg-slate-950/45 border border-amber-400/30 backdrop-blur-md transition-all duration-300">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5 max-w-2xl">
+                            <div class="flex items-center gap-2.5">
+                                <span id="insp-badge"
+                                    class="text-xs font-mono-tech text-orange-400 uppercase tracking-wider">CORE
+                                    STAR</span>
+                                <span class="text-[11px] font-mono-tech text-slate-400">· STACK INSPECTOR</span>
+                            </div>
+                            <h3 id="insp-title" class="text-xl font-bold text-white">AI / ML Systems Engineering</h3>
+                            <p id="insp-desc" class="text-sm text-slate-300 leading-relaxed">
+                                End-to-end machine learning lifecycle: tabular ensembles, probability calibration, SHAP
+                                interpretability, and geospatial modeling.
+                            </p>
+                        </div>
+                        <div class="shrink-0">
+                            <div class="text-[10px] font-mono-tech text-slate-400 uppercase mb-2">APPLIED IN SYSTEMS
+                            </div>
+                            <div id="insp-projects" class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1 rounded-lg text-xs font-mono-tech bg-amber-500/15 border border-amber-400/30 text-amber-200">ChurnIQ</span>
+                                <span
+                                    class="px-3 py-1 rounded-lg text-xs font-mono-tech bg-amber-500/15 border border-amber-400/30 text-amber-200">Carbonyx</span>
+                                <span
+                                    class="px-3 py-1 rounded-lg text-xs font-mono-tech bg-amber-500/15 border border-amber-400/30 text-amber-200">PELAGIX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Structured Competency Matrix -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal-stagger">
+                <div class="gold-flow p-7">
+                    <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                        class="corner-spark bl"></span><span class="corner-spark br"></span>
+                    <div class="text-xs font-mono-tech text-orange-400 uppercase mb-2">01 / ML &amp; DATA SCIENCE</div>
+                    <h3 class="text-lg font-bold text-white mb-3">Modeling &amp; Explainability</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">Supervised classification &amp; regression,
+                        class-imbalance handling, probability calibration, and feature attribution.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">Python</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">scikit-learn</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">LightGBM</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">scikit-learn</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">PyTorch</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">SHAP</span>
+                    </div>
+                </div>
+
+                <div class="gold-flow p-7">
+                    <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                        class="corner-spark bl"></span><span class="corner-spark br"></span>
+                    <div class="text-xs font-mono-tech text-orange-400 uppercase mb-2">02 / BACKEND &amp; INFRA</div>
+                    <h3 class="text-lg font-bold text-white mb-3">APIs, Databases &amp; Containers</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">Low-latency REST microservices, strict data
+                        validation, relational schema design, and reproducible deployments.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">FastAPI</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">Pydantic
+                            v2</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">SQLAlchemy</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">PostgreSQL</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">Docker</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">Git
+                            / Linux</span>
+                    </div>
+                </div>
+
+                <div class="gold-flow p-7">
+                    <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                        class="corner-spark bl"></span><span class="corner-spark br"></span>
+                    <div class="text-xs font-mono-tech text-orange-400 uppercase mb-2">03 / GEOSPATIAL &amp; ANALYTICS
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Earth Observation &amp; Dashboards</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">Multispectral raster processing, coastal
+                        carbon valuation modeling, and interactive stakeholder web interfaces.</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">Sentinel-2</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">Rasterio</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">GeoPandas</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">InVEST</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">Pandas
+                            / NumPy</span>
+                        <span
+                            class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">React</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 05. CREDENTIALS ==================== -->
+        <section id="page-credentials" class="spa-page">
+            <div class="mb-12 space-y-2.5">
+                <div class="text-xs font-mono-tech text-orange-400 tracking-wider uppercase">ACADEMIC &amp; ALGORITHMIC
+                    CREDENTIALS</div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Education, DSA &amp; Certifications</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    Verified undergraduate academic standing in Artificial Intelligence &amp; Machine Learning,
+                    algorithmic problem-solving discipline, and domain certifications.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal-stagger">
+                <!-- Education Card -->
+                <div class="gold-flow p-8 flex flex-col justify-between">
+                    <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                        class="corner-spark bl"></span><span class="corner-spark br"></span>
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-mono-tech bg-orange-500/20 border border-orange-400/40 text-amber-300">2023
+                                – 2027 · UNDERGRADUATE</span>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-mono-tech bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">7.6
+                                / 10 CGPA</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">B.Tech in Computer Science &amp; Engineering (AI &amp;
+                            ML)</h3>
+                        <p class="text-amber-300 font-medium text-sm mt-1">G H Raisoni University (GHRUA), Nagpur,
+                            Maharashtra</p>
+                        <div class="mt-4 space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-mono-tech text-slate-400">
+                                <span>ACADEMIC STANDING</span>
+                                <span class="text-emerald-300">76% · FIRST CLASS WITH DISTINCTION TRACK</span>
+                            </div>
+                            <div class="metric-bar-track">
+                                <div class="metric-bar-fill" style="width: 76%;"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-4">
+                            Focused on statistical machine learning, deep neural networks, data structures &amp;
+                            algorithms, database management systems, and applied remote sensing.
+                        </p>
+
+                        <!-- 10th & 12th Academic Milestones -->
+                        <div class="mt-6 pt-5 border-t border-amber-400/15 space-y-3">
+                            <div class="text-[11px] font-mono-tech text-orange-400 uppercase">HIGHER SECONDARY &amp;
+                                SECONDARY EDUCATION</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div class="p-4 rounded-xl bg-slate-900/65 border border-amber-400/20">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="text-[11px] font-mono-tech text-amber-300">CLASS XII (HSC)</span>
+                                        <span class="text-[11px] font-mono-tech text-emerald-300">2023</span>
+                                    </div>
+                                    <div class="font-bold text-white text-sm">Higher Secondary Certificate (Science ·
+                                        PCM)</div>
+                                    <div class="text-xs text-slate-400 mt-1">Maharashtra State Board · Mathematics,
+                                        Physics, Chemistry &amp; Computer Science</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-900/65 border border-amber-400/20">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="text-[11px] font-mono-tech text-amber-300">CLASS X (SSC)</span>
+                                        <span class="text-[11px] font-mono-tech text-emerald-300">2021</span>
+                                    </div>
+                                    <div class="font-bold text-white text-sm">Secondary School Certificate
+                                        (Matriculation)</div>
+                                    <div class="text-xs text-slate-400 mt-1">Maharashtra State Board · Strong Foundation
+                                        in Quantitative Mathematics &amp; Analytical Science</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-amber-400/15">
+                        <div class="text-[11px] font-mono-tech text-slate-400 uppercase mb-2.5">CORE RELEVANT COURSEWORK
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded-md text-xs font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">Machine
+                                Learning</span>
+                            <span
+                                class="px-2.5 py-1 rounded-md text-xs font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">Deep
+                                Learning</span>
+                            <span
+                                class="px-2.5 py-1 rounded-md text-xs font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">Data
+                                Structures &amp; Algorithms</span>
+                            <span
+                                class="px-2.5 py-1 rounded-md text-xs font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">Probability
+                                &amp; Statistics</span>
+                            <span
+                                class="px-2.5 py-1 rounded-md text-xs font-mono-tech bg-slate-900/75 border border-amber-400/20 text-amber-200">DBMS
+                                &amp; SQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Algorithmic DSA & Certifications Card -->
+                <div class="gold-flow p-8 flex flex-col justify-between">
+                    <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                        class="corner-spark bl"></span><span class="corner-spark br"></span>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-mono-tech text-orange-400 uppercase">ALGORITHMIC PROBLEM
+                                    SOLVING</span>
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-mono-tech bg-amber-500/15 border border-amber-400/35 text-amber-200">NeetCode
+                                    PUBLIC REPO</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Data Structures &amp; Algorithms (Python &amp; C++)
+                            </h3>
+                            <div class="mt-3 mb-2 space-y-1">
+                                <div class="metric-bar-track">
+                                    <div class="metric-bar-fill" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed mt-2">
+                                Consistent practice across dynamic programming, graph traversals, trees, sliding
+                                windows, and greedy optimization to write memory-efficient ML pipelines.
+                            </p>
+                        </div>
+
+                        <div class="pt-5 border-t border-amber-400/15 space-y-3">
+                            <div class="text-xs font-mono-tech text-amber-300 uppercase">VERIFIED CERTIFICATIONS &amp;
+                                TRAINING</div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/65 border border-amber-400/20">
+                                <div class="font-semibold text-white text-sm">Supervised Machine Learning &amp; Tabular
+                                    Ensembles</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Feature engineering, gradient boosting hyperparameter
+                                    tuning &amp; probability calibration</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/65 border border-amber-400/20">
+                                <div class="font-semibold text-white text-sm">Geospatial Remote Sensing &amp; Earth
+                                    Observation</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Sentinel-2 multispectral analysis, NDVI/NDWI
+                                    &amp; InVEST carbon modeling</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/65 border border-amber-400/20">
+                                <div class="font-semibold text-white text-sm">Production REST API Engineering &amp;
+                                    Containerization</div>
+                                <div class="text-xs text-slate-400 mt-0.5">FastAPI microservices, Pydantic v2
+                                    validation, SQLAlchemy &amp; Docker deployments</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-amber-400/15 flex items-center justify-between">
+                        <span class="text-xs font-mono-tech text-slate-400">GITHUB OPEN SOURCE</span>
+                        <a href="https://github.com/PawanRathod18" target="_blank" rel="noopener noreferrer"
+                            class="text-xs font-mono-tech text-amber-300 hover:underline">
+                            github.com/pawanrathod1224 ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 06. CONTACT ==================== -->
+        <section id="page-contact" class="spa-page">
+            <div class="mb-12 space-y-2.5">
+                <div class="text-xs font-mono-tech text-orange-400 tracking-wider uppercase">DIRECT HIRING &amp;
+                    INTERVIEW CHANNEL</div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Initiate an Interview or Opportunity</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    Actively seeking <strong class="text-amber-300">AI / ML Engineer internships and full-time
+                        roles</strong>. Reach out directly below and I will respond within 24 hours.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal-stagger">
+                <!-- Availability & Direct Channels -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="gold-flow p-8">
+                        <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                            class="corner-spark bl"></span><span class="corner-spark br"></span>
+                        <div class="text-xs font-mono-tech text-amber-300 uppercase mb-4">AVAILABILITY &amp; DIRECT
+                            CHANNEL</div>
+                        <div class="space-y-4 text-sm">
+                            <div
+                                class="p-4 rounded-xl bg-slate-900/65 border border-amber-400/20 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-[11px] font-mono-tech text-slate-400">DIRECT EMAIL</div>
+                                    <div class="font-semibold text-white mt-0.5">rathodpawan1224@gmail.com</div>
+                                </div>
+                                <button class="btn-ghost !py-1.5 !px-3.5 !text-xs"
+                                    onclick="copyEmailAddress()">Copy</button>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-900/65 border border-amber-400/20">
+                                <div class="text-[11px] font-mono-tech text-slate-400">TARGET ROLES</div>
+                                <div class="font-semibold text-white mt-0.5">AI / ML Engineer · Machine Learning Intern
+                                    / Full-Time</div>
+                            </div>
+
+                            <div
+                                class="p-4 rounded-xl bg-slate-900/65 border border-amber-400/20 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-[11px] font-mono-tech text-slate-400">GITHUB REPOSITORIES</div>
+                                    <div class="font-semibold text-white mt-0.5">github.com/PawanRathod18</div>
+                                </div>
+                                <a href="https://github.com/PawanRathod18" target="_blank" rel="noopener noreferrer"
+                                    class="btn-ghost !py-1.5 !px-3.5 !text-xs">Open ↗</a>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-900/65 border border-amber-400/20">
+                                <div class="text-[11px] font-mono-tech text-slate-400">BASE &amp; MOBILITY</div>
+                                <div class="font-semibold text-white mt-0.5">Nagpur, Maharashtra · Immediate Joining ·
+                                    Open to Remote &amp; Relocation</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 mt-6">
+                            <button class="btn-cinema w-full" onclick="openResumeModal()">Open ATS Resume &amp; Print
+                                PDF</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recruiter Message Composer -->
+                <div class="lg:col-span-7">
+                    <div class="gold-flow p-8">
+                        <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span
+                            class="corner-spark bl"></span><span class="corner-spark br"></span>
+                        <div class="text-xs font-mono-tech text-orange-400 uppercase mb-5">DIRECT MESSAGE COMPOSER</div>
+                        <form onsubmit="handleContactSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-mono-tech text-slate-300 mb-2">YOUR NAME /
+                                        TEAM</label>
+                                    <input type="text" id="contact-name" required
+                                        placeholder="e.g., Ananya Sharma · ML Hiring"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-slate-900/75 border border-amber-400/25 text-sm text-white focus:outline-none focus:border-amber-400" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono-tech text-slate-300 mb-2">WORK EMAIL</label>
+                                    <input type="email" id="contact-email" required placeholder="recruiter@company.com"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-slate-900/75 border border-amber-400/25 text-sm text-white focus:outline-none focus:border-amber-400" />
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono-tech text-slate-300 mb-2">ROLE / OPPORTUNITY
+                                    DETAILS</label>
+                                <textarea id="contact-msg" rows="5" required
+                                    placeholder="Share role details, internship duration, tech stack, or interview schedule..."
+                                    class="w-full px-4 py-3.5 rounded-xl bg-slate-900/75 border border-amber-400/25 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                                <span class="text-xs text-slate-400">Opens pre-filled mailto to <span
+                                        class="text-amber-300">rathodpawan1224@gmail.com</span></span>
+                                <button type="submit" class="btn-cinema">Send Interview Invite</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PROJECT ARCHITECTURE & LIVE API SANDBOX MODAL ==================== -->
+    <div id="project-modal" class="modal-backdrop" onclick="if(event.target===this) closeProjectModal()">
+        <div class="modal-panel">
+            <div class="flex items-start justify-between gap-4 border-b border-amber-400/20 pb-4 mb-5">
+                <div>
+                    <div id="modal-proj-tag" class="text-xs font-mono-tech text-orange-400 uppercase">SYSTEM
+                        ARCHITECTURE</div>
+                    <h3 id="modal-proj-title" class="text-2xl font-extrabold text-white mt-1">Project Title</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a id="modal-proj-github" href="https://github.com/pawanrathod1224" target="_blank"
+                        rel="noopener noreferrer" class="btn-ghost !py-2 !px-3.5 !text-xs">GitHub Repo ↗</a>
+                    <button class="btn-ghost !py-2 !px-3.5 !text-xs" onclick="closeProjectModal()">Close ✕</button>
+                </div>
+            </div>
+
+            <p id="modal-proj-summary" class="text-sm text-slate-300 leading-relaxed mb-6"></p>
+
+            <!-- 4-Node End-to-End Architecture Diagram -->
+            <div class="mb-6">
+                <div class="text-xs font-mono-tech text-amber-300 uppercase mb-3">END-TO-END DATA &amp; INFERENCE
+                    PIPELINE</div>
+                <div id="modal-pipeline-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            </div>
+
+            <!-- Engineering Trade-off Highlight -->
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 mb-6">
+                <div class="text-xs font-mono-tech text-amber-300 uppercase mb-1">KEY ENGINEERING TRADE-OFF</div>
+                <p id="modal-proj-tradeoff" class="text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <!-- Live POST /predict Inference Sandbox -->
+            <div class="p-5 rounded-2xl bg-slate-900/90 border border-amber-400/25">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="text-xs font-mono-tech text-emerald-300">LIVE INFERENCE SANDBOX · <span
+                            id="modal-endpoint-label">POST /api/v1/predict</span></div>
+                    <button class="btn-cinema !py-1.5 !px-4 !text-xs" onclick="runSandboxInference()">Run Inference
+                        ▶</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <div class="text-[11px] font-mono-tech text-slate-400 mb-1">REQUEST PAYLOAD (JSON)</div>
+                        <pre id="modal-req-json"
+                            class="p-3.5 rounded-xl bg-black/60 border border-slate-700/70 text-xs font-mono-tech text-amber-200 overflow-x-auto"></pre>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-mono-tech text-slate-400 mb-1">MODEL RESPONSE (<span
+                                id="modal-latency-badge">34 ms</span>)</div>
+                        <pre id="modal-res-json"
+                            class="p-3.5 rounded-xl bg-black/60 border border-emerald-500/35 text-xs font-mono-tech text-emerald-300 overflow-x-auto"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ATS RESUME & PRINT PDF MODAL ==================== -->
+    <div id="resume-modal" class="modal-backdrop" onclick="if(event.target===this) closeResumeModal()">
+        <div class="modal-panel">
+            <div
+                class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-400/25 pb-4 mb-6 no-print">
+                <div>
+                    <div class="text-xs font-mono-tech text-amber-300">ATS-OPTIMIZED EXECUTIVE RESUME</div>
+                    <div class="text-sm text-slate-400">Ready for instant PDF export or plain-text clipboard copy</div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button class="btn-ghost !py-2 !px-3.5 !text-xs" onclick="copyPlainTextResume()">Copy Text</button>
+                    <button class="btn-cinema !py-2 !px-4 !text-xs" onclick="window.print()">Save / Print PDF</button>
+                    <button class="btn-ghost !py-2 !px-3 !text-xs" onclick="closeResumeModal()">✕</button>
+                </div>
+            </div>
+
+            <div class="space-y-5 text-sm">
+                <div class="border-b border-amber-400/20 pb-4">
+                    <h2 class="text-2xl font-extrabold text-white">PAWAN RATHOD</h2>
+                    <p class="text-amber-300 font-medium mt-0.5">AI / ML Engineer · B.Tech CSE (AI &amp; ML) '27</p>
+                    <p class="text-xs text-slate-300 mt-1 font-mono-tech">
+                        Nagpur, Maharashtra · rathodpawan1224@gmail.com · G H Raisoni University (7.6 CGPA)
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono-tech text-orange-400 uppercase mb-1.5">TECHNICAL SUMMARY</h4>
+                    <p class="text-slate-300 leading-relaxed">
+                        AI / ML Engineer focused on calibrated tabular ensembles, SHAP model explainability, geospatial
+                        remote-sensing pipelines, and containerized ML inference APIs.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono-tech text-orange-400 uppercase mb-2">KEY PRODUCTION PROJECTS</h4>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-white">ChurnIQ — Calibrated Customer Retention &amp; SHAP
+                                Attribution Engine</div>
+                            <p class="text-slate-300 text-xs mt-0.5">Achieved 0.842 ROC-AUC and 74.3% recall using
+                                Logistic regression + isotonic calibration (τ = 0.30) with real-time TreeSHAP drivers via
+                                FastAPI.</p>
+                        </div>
+                        <div>
+                            <div class="font-bold text-white">Carbonyx — Sentinel-2 Multispectral Biomass &amp; Carbon
+                                Valuation Platform</div>
+                            <p class="text-slate-300 text-xs mt-0.5">Processed Sentinel-2 spectral bands (NDVI/NDWI)
+                                with spatial cross-validation and SHA-256 verification ledger for auditable carbon
+                                credits.</p>
+                        </div>
+                        <div>
+                            <div class="font-bold text-white">PELAGIX — Coastal Blue-Carbon &amp; InVEST Ecosystem
+                                Modeling API</div>
+                            <p class="text-slate-300 text-xs mt-0.5">Engineered 23 modular FastAPI endpoints integrating
+                                InVEST blue-carbon sequestration models and interactive geospatial telemetry.</p>
+                        </div>
+                        <div>
+                            <div class="font-bold text-white">KinderPaws — Full-Stack Child &amp; Pet Safety Telemetry
+                                Backend</div>
+                            <p class="text-slate-300 text-xs mt-0.5">Built JWT-secured REST services, SQLAlchemy
+                                relational models, and real-time geofence alerting with Docker deployment.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono-tech text-orange-400 uppercase mb-1.5">EDUCATION &amp; CORE STACK</h4>
+                    <p class="text-slate-300 text-xs leading-relaxed">
+                        <strong class="text-white">G H Raisoni University (GHRUA), Nagpur</strong> — B.Tech CSE (AI
+                        &amp; ML), 2023–2027 · <strong class="text-amber-300">7.6 CGPA</strong><br />
+                        <strong class="text-white">Higher Secondary (Class XII · HSC, 2023)</strong> — Science (PCM) ·
+                        Maharashtra State Board<br />
+                        <strong class="text-white">Secondary School (Class X · SSC, 2021)</strong> — Matriculation ·
+                        Maharashtra State Board<br />
+                        <strong class="text-white">Languages &amp; ML:</strong> Python, C++, SQL, scikit-learn, gradient boosting,
+                        scikit-learn, PyTorch, SHAP, Pandas, NumPy<br />
+                        <strong class="text-white">Geospatial &amp; Cloud:</strong> FastAPI, SQLAlchemy, Docker,
+                        Rasterio, GeoPandas, Sentinel-2, Git
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-banner" class="toast-banner"></div>
+
+    <!-- Hidden Official YouTube Player for Original Hans Zimmer Interstellar Audio -->
+    <div id="yt-interstellar-host"
+        style="position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;bottom:0;left:0;overflow:hidden;">
+    </div>
+
+    <script>
+        /* ==================== PORTFOLIO DATA ==================== */
+        const PORTFOLIO_DATA = {
+            projects: [
+                {
+                    id: "churniq",
+                    category: "ml",
+                    tag: "PREDICTIVE ML & EXPLAINABILITY",
+                    title: "ChurnIQ — Calibrated Retention Engine",
+                    metric: "0.842 ROC-AUC · 74.3% Recall",
+                    github: "https://github.com/PawanRathod18/churniq",
+                    problem: "Unaddressed subscriber churn erodes recurring revenue, while uncalibrated classifiers produce misleading risk scores.",
+                    architecture: "Logistic regression wrapped with isotonic calibration, cost-sensitive threshold tuning (τ = 0.30), and sub-45ms TreeSHAP explanations served over FastAPI.",
+                    impact: "Boosted high-risk recall to 74.3% while surfacing top-3 actionable churn drivers per customer.",
+                    stack: ["Python", "scikit-learn", "SHAP", "FastAPI", "pandas"],
+                    endpoint: "POST /api/v1/churn/predict",
+                    pipeline: [
+                        { step: "01 INGEST", label: "Behavioral & Billing Logs", detail: "Pydantic v2 schema validation & tenure velocity features" },
+                        { step: "02 MODEL", label: "Logistic regression + isotonic", detail: "Probability calibration for true risk alignment" },
+                        { step: "03 EXPLAIN", label: "TreeSHAP Engine", detail: "Per-customer positive/negative driver attribution" },
+                        { step: "04 SERVE", label: "FastAPI Microservice", detail: "Sub-45ms JSON response with retention tier tag" }
+                    ],
+                    tradeoff: "Selected Isotonic Calibration over Platt Scaling because tree-boosted log-odds exhibited non-sigmoidal distortion in upper risk deciles, and lowered the decision threshold to τ = 0.30 to prioritize retention recall.",
+                    sampleReq: {
+                        customer_id: "CUST-8841",
+                        tenure_months: 4,
+                        monthly_charges: 89.5,
+                        support_tickets_30d: 3,
+                        contract_type: "month-to-month"
+                    },
+                    sampleRes: {
+                        churn_probability: 0.784,
+                        calibrated_risk_tier: "HIGH_PRIORITY",
+                        threshold_used: 0.30,
+                        top_shap_drivers: [
+                            { feature: "support_tickets_30d", impact: "+0.24" },
+                            { feature: "contract_type_monthly", impact: "+0.19" },
+                            { feature: "tenure_months", impact: "+0.14" }
+                        ]
+                    }
+                },
+                {
+                    id: "carbonyx",
+                    category: "geo",
+                    tag: "GEOSPATIAL AI & AUDIT LEDGER",
+                    title: "Carbonyx — Sentinel-2 Carbon Intelligence",
+                    metric: "SHA-256 Auditable · 10m Resolution",
+                    github: "https://github.com/PawanRathod18/Carbonyx",
+                    problem: "Manual forest biomass audits are slow, expensive, and vulnerable to spatial data leakage or post-hoc tampering.",
+                    architecture: "Multispectral Sentinel-2 ingestion pipeline computing NDVI/NDWI vegetation indices, spatial block cross-validated regression, and SHA-256 cryptographic report hashing.",
+                    impact: "Automated 10m-resolution above-ground biomass estimation with tamper-evident verification certificates.",
+                    stack: ["Sentinel-2", "Rasterio", "GeoPandas", "Random Forest", "SHA-256"],
+                    endpoint: "POST /api/v1/carbon/estimate",
+                    pipeline: [
+                        { step: "01 RASTER", label: "Sentinel-2 L2A Tiles", detail: "Cloud-masked B04, B08 & B11 spectral bands" },
+                        { step: "02 INDICES", label: "NDVI / NDWI Synthesis", detail: "Canopy density & moisture stress tensors" },
+                        { step: "03 PREDICT", label: "Spatial-CV Regressor", detail: "Leakage-free AGB (Mg/ha) biomass inference" },
+                        { step: "04 VERIFY", label: "SHA-256 Audit Ledger", detail: "Immutable hash sealed per parcel assessment" }
+                    ],
+                    tradeoff: "Used spatial block cross-validation instead of random K-Fold splits to prevent spatial autocorrelation from inflating validation R² across adjacent forest pixels.",
+                    sampleReq: {
+                        parcel_id: "MH-NAG-042",
+                        bbox: [79.012, 21.114, 79.048, 21.149],
+                        sensor: "Sentinel-2B",
+                        cloud_cover_max: 5.0
+                    },
+                    sampleRes: {
+                        estimated_agb_mg_ha: 142.6,
+                        co2_equivalent_tonnes: 261.4,
+                        confidence_interval: [134.8, 150.4],
+                        audit_sha256: "9f86d081884c7d659a2feaa0c55ad015"
+                    }
+                },
+                {
+                    id: "pelagix",
+                    category: "geo",
+                    tag: "BLUE-CARBON & MARINE TELEMETRY",
+                    title: "PELAGIX — Coastal Ecosystem Platform",
+                    metric: "36 REST APIs · InVEST Integrated",
+                    github: "https://github.com/PawanRathod18/bluechain",
+                    problem: "Coastal mangrove and seagrass restoration projects lack unified APIs linking biophysical sequestration models with interactive mapping.",
+                    architecture: "Modular 23-endpoint FastAPI backend integrating InVEST blue-carbon sequestration equations, tidal telemetry, and React + Leaflet spatial layers.",
+                    impact: "Delivered 23 documented REST endpoints enabling real-time blue-carbon scenario simulation across coastal zones.",
+                    stack: ["FastAPI", "InVEST", "Python", "SQLAlchemy", "React + Atlas"],
+                    endpoint: "POST /api/v1/pelagix/sequestration",
+                    pipeline: [
+                        { step: "01 GIS", label: "Coastal Habitat Polygons", detail: "Mangrove & seagrass GeoJSON ingestion" },
+                        { step: "02 BIO-MODEL", label: "InVEST Carbon Engine", detail: "Soil + biomass carbon pool accumulation" },
+                        { step: "03 API", label: "23 FastAPI Endpoints", detail: "Async scenario & time-series aggregation" },
+                        { step: "04 ATLAS", label: "Interactive Web Atlas", detail: "Multi-layer spatial visualization & export" }
+                    ],
+                    tradeoff: "Decoupled heavy raster zonal statistics into asynchronous background workers so interactive frontend map queries consistently respond under 60ms.",
+                    sampleReq: {
+                        zone_id: "KONKAN-MANGROVE-09",
+                        habitat_type: "mangrove_estuarine",
+                        area_hectares: 310.5,
+                        horizon_years: 10
+                    },
+                    sampleRes: {
+                        net_sequestration_tco2e: 4892.4,
+                        soil_organic_carbon_share: "76.2%",
+                        api_version: "v2.4-invest",
+                        status: "VERIFIED"
+                    }
+                },
+                {
+                    id: "kinderpaws",
+                    category: "backend",
+                    tag: "PRODUCTION BACKEND & TELEMETRY",
+                    title: "KinderPaws — Safety & Geofence API",
+                    metric: "Dockerized · RBAC & Geofencing",
+                    github: "https://github.com/PawanRathod18/kindheart-paws",
+                    problem: "Caregivers need low-latency location alerts and role-based access control without exposing sensitive telemetry streams.",
+                    architecture: "Containerized FastAPI & SQLAlchemy backend with JWT role-based authentication, Haversine geofence boundary checks, and structured audit logs.",
+                    impact: "Engineered fault-tolerant REST services with strict Pydantic validation and zero-downtime Docker compose orchestration.",
+                    stack: ["FastAPI", "SQLAlchemy", "Docker", "Python", "PostgreSQL"],
+                    endpoint: "POST /api/v1/telemetry/geofence-check",
+                    pipeline: [
+                        { step: "01 AUTH", label: "JWT RBAC Gateway", detail: "Scoped guardian & caregiver access tokens" },
+                        { step: "02 STREAM", label: "GPS Telemetry Ingest", detail: "Timestamped coordinate & battery validation" },
+                        { step: "03 ENGINE", label: "Haversine Geofencer", detail: "Real-time safe-zone boundary evaluation" },
+                        { step: "04 STORE", label: "SQLAlchemy + Docker", detail: "Transactional persistence & alert dispatch" }
+                    ],
+                    tradeoff: "Implemented Haversine distance evaluation directly in memory with indexed bounding-box pre-filtering to avoid expensive PostGIS overhead for sub-second alerts.",
+                    sampleReq: {
+                        tracker_id: "KP-NODE-19",
+                        lat: 21.1458,
+                        lng: 79.0882,
+                        safe_radius_m: 250
+                    },
+                    sampleRes: {
+                        inside_safe_zone: true,
+                        distance_from_center_m: 68.4,
+                        alert_dispatched: false,
+                        battery_pct: 91
+                    }
+                }
+            ],
+            planets: {
+                aiml: {
+                    badge: "CORE STAR",
+                    title: "AI / ML Systems Engineering",
+                    desc: "End-to-end machine learning lifecycle: tabular ensembles, probability calibration, SHAP interpretability, and geospatial modeling.",
+                    projects: ["ChurnIQ", "Carbonyx", "PELAGIX"]
+                },
+                python: {
+                    badge: "INNER RING · CORE LANGUAGE",
+                    title: "Python + Scientific Stack",
+                    desc: "Vectorized NumPy/Pandas pipelines, scikit-learn transformers, Rasterio geospatial I/O, and async backend architecture.",
+                    projects: ["ChurnIQ", "Carbonyx", "PELAGIX", "KinderPaws"],
+                    orbitRadius: 115, angle: 0.2, speed: 0.011, size: 30,
+                    color: "radial-gradient(circle at 32% 30%, #fef08a, #f59e0b 58%, #92400e 100%)",
+                    glow: "rgba(245, 158, 11, 0.75)",
+                    hasRing: false,
+                    hasMoon: true
+                },
+                xgboost: {
+                    badge: "INNER RING · GRADIENT BOOSTING",
+                    title: "Logistic regression + isotonic calibration",
+                    desc: "Cost-sensitive gradient boosted trees calibrated with Isotonic Regression for reliable risk scoring (0.842 ROC-AUC).",
+                    projects: ["ChurnIQ", "Carbonyx"],
+                    orbitRadius: 115, angle: 2.3, speed: 0.011, size: 34,
+                    color: "radial-gradient(circle at 32% 30%, #fed7aa, #ea580c 58%, #7c2d12 100%)",
+                    glow: "rgba(234, 88, 12, 0.8)",
+                    hasRing: true,
+                    hasMoon: false
+                },
+                shap: {
+                    badge: "INNER RING · EXPLAINABLE AI",
+                    title: "SHAP Feature Attribution",
+                    desc: "Sub-45ms TreeSHAP local and global explanations embedded directly inside REST API prediction payloads.",
+                    projects: ["ChurnIQ"],
+                    orbitRadius: 115, angle: 4.4, speed: 0.011, size: 26,
+                    color: "radial-gradient(circle at 32% 30%, #fef9c3, #eab308 58%, #854d0e 100%)",
+                    glow: "rgba(234, 179, 8, 0.72)",
+                    hasRing: false,
+                    hasMoon: false
+                },
+                fastapi: {
+                    badge: "MIDDLE RING · INFERENCE API",
+                    title: "FastAPI + Pydantic v2",
+                    desc: "High-throughput asynchronous REST microservices with strict schema contracts and OpenAPI documentation.",
+                    projects: ["ChurnIQ", "PELAGIX", "KinderPaws"],
+                    orbitRadius: 185, angle: 0.9, speed: 0.0075, size: 35,
+                    color: "radial-gradient(circle at 32% 30%, #a7f3d0, #059669 58%, #064e3b 100%)",
+                    glow: "rgba(16, 185, 129, 0.78)",
+                    hasRing: false,
+                    hasMoon: true
+                },
+                sqlalchemy: {
+                    badge: "MIDDLE RING · DATA PERSISTENCE",
+                    title: "SQLAlchemy + PostgreSQL",
+                    desc: "Relational schema modeling, indexed spatial queries, and transactional audit ledgers.",
+                    projects: ["PELAGIX", "KinderPaws"],
+                    orbitRadius: 185, angle: 3.0, speed: 0.0075, size: 28,
+                    color: "radial-gradient(circle at 32% 30%, #bfdbfe, #2563eb 58%, #1e3a8a 100%)",
+                    glow: "rgba(59, 130, 246, 0.75)",
+                    hasRing: false,
+                    hasMoon: false
+                },
+                docker: {
+                    badge: "MIDDLE RING · CONTAINERIZATION",
+                    title: "Docker + Reproducible Builds",
+                    desc: "Multi-stage container images guaranteeing identical training and production inference environments.",
+                    projects: ["ChurnIQ", "KinderPaws"],
+                    orbitRadius: 185, angle: 5.1, speed: 0.0075, size: 31,
+                    color: "radial-gradient(circle at 32% 30%, #bae6fd, #0284c7 58%, #0c4a6e 100%)",
+                    glow: "rgba(14, 165, 233, 0.78)",
+                    hasRing: true,
+                    hasMoon: false
+                },
+                sentinel: {
+                    badge: "OUTER RING · REMOTE SENSING",
+                    title: "Sentinel-2 + Rasterio",
+                    desc: "Multispectral Earth observation pipelines computing NDVI/NDWI indices at 10m spatial resolution.",
+                    projects: ["Carbonyx"],
+                    orbitRadius: 250, angle: 0.5, speed: 0.005, size: 38,
+                    color: "radial-gradient(circle at 32% 30%, #ffedd5, #f97316 58%, #9a3412 100%)",
+                    glow: "rgba(249, 115, 22, 0.85)",
+                    hasRing: true,
+                    hasMoon: true
+                },
+                invest: {
+                    badge: "OUTER RING · ECOSYSTEM MODELING",
+                    title: "InVEST Blue-Carbon Engine",
+                    desc: "Biophysical coastal mangrove and seagrass carbon sequestration modeling integrated into REST services.",
+                    projects: ["PELAGIX"],
+                    orbitRadius: 250, angle: 2.6, speed: 0.005, size: 30,
+                    color: "radial-gradient(circle at 32% 30%, #99f6e4, #0d9488 58%, #115e59 100%)",
+                    glow: "rgba(20, 184, 166, 0.78)",
+                    hasRing: false,
+                    hasMoon: false
+                },
+                react: {
+                    badge: "OUTER RING · TELEMETRY UI",
+                    title: "React + Spatial Atlas UI",
+                    desc: "Interactive geospatial dashboards and real-time SHAP decision explorers for stakeholders.",
+                    projects: ["ChurnIQ", "PELAGIX"],
+                    orbitRadius: 250, angle: 4.7, speed: 0.005, size: 28,
+                    color: "radial-gradient(circle at 32% 30%, #fde68a, #d97706 58%, #78350f 100%)",
+                    glow: "rgba(217, 119, 6, 0.75)",
+                    hasRing: false,
+                    hasMoon: false
+                }
+            }
+        };
+
+        /* ==================== PORTRAIT & NAVIGATION HELPERS ==================== */
+        function applyPortraitDataUrl(src) {
+            if (!src) return;
+            const fallback = document.getElementById("portrait-fallback-badge");
+            if (fallback) fallback.style.display = "none";
+            const headerAvatar = document.getElementById("header-avatar-slot");
+            if (headerAvatar) {
+                headerAvatar.innerHTML = `<img src="${src}" alt="Pawan Rathod" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />`;
+            }
+        }
+
+        /* wire the portrait once the function exists (fixes the onload race) */
+        (function wirePortrait() {
+            var img = document.querySelector('.portrait-medallion img');
+            if (!img) return;
+            if (img.complete && img.naturalWidth) applyPortraitDataUrl(img.src);
+            else img.addEventListener('load', function () { applyPortraitDataUrl(img.src); });
+        })();
+
+        function navigateTo(pageId) {
+            document.querySelectorAll(".spa-page").forEach(sec => sec.classList.remove("active"));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add("active");
+
+            document.querySelectorAll(".nav-pill").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.page === pageId);
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById("toast-banner");
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(el._hideTimer);
+            el._hideTimer = setTimeout(() => el.classList.remove("show"), 2800);
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                showToast(successMsg);
+            } catch (e) {
+                showToast("Copy failed");
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyEmailAddress() {
+            copyTextToClipboard("rathodpawan1224@gmail.com", "Copied rathodpawan1224@gmail.com");
+        }
+
+        function copyPlainTextResume() {
+            const text = `PAWAN RATHOD — AI / ML Engineer
+Location: Nagpur, Maharashtra | Email: rathodpawan1224@gmail.com
+Education: B.Tech CSE (AI & ML), G H Raisoni University (GHRUA), Nagpur (2023-2027) | CGPA: 7.6/10
+Projects:
+- ChurnIQ: Logistic regression + isotonic calibration (0.842 ROC-AUC, 74.3% Recall) + TreeSHAP FastAPI
+- Carbonyx: Sentinel-2 Multispectral Biomass Valuation + SHA-256 Audit Ledger
+- PELAGIX: 23-Endpoint FastAPI + InVEST Blue-Carbon Coastal Telemetry Platform
+- KinderPaws: Dockerized FastAPI + SQLAlchemy RBAC & Geofence Alerting API`;
+            copyTextToClipboard(text, "Copied ATS Resume to clipboard");
+        }
+
+        /* ==================== DEFAULT LOCAL AUDIO + FALLBACK ENGINE ==================== */
+        // VS CODE SETUP:
+        // 1. Place 'portrait.png' in the same folder as index.html to set your default photo.
+        // 2. Place 'interstellar.mp3' in the same folder as index.html to set your default song.
+        let audioEnabled = false;
+        let hasCustomAudio = false;
+        let ytPlayer = null;
+        let ytReady = false;
+        let ytPlayingConfirmed = false;
+        const INTERSTELLAR_TRACKS = ["UDVtMYqUAyw", "IDs9b4n30cE", "4y33h81phKU"];
+        let currentTrackIndex = 0;
+
+        // Guaranteed Web Audio fallback until you drop 'interstellar.mp3' into the folder
+        let synthCtx = null;
+        let synthMaster = null;
+        let synthTimer = null;
+        let synthRunning = false;
+        let stepIdx = 0;
+
+        function playCustomAudioElement() {
+            const customEl = document.getElementById("custom-bg-audio");
+            if (!customEl || !hasCustomAudio || !audioEnabled) return false;
+            customEl.volume = 0.72;
+            const playPromise = customEl.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(() => { });
+            }
+            return true;
+        }
+
+        function pauseCustomAudioElement() {
+            const customEl = document.getElementById("custom-bg-audio");
+            if (customEl) {
+                try { customEl.pause(); } catch (e) { }
+            }
+        }
+
+        function updateSpeakerUI() {
+            const btn = document.getElementById("audio-toggle-btn");
+            const iconOn = document.getElementById("speaker-icon-on");
+            const iconOff = document.getElementById("speaker-icon-off");
+            if (!btn || !iconOn || !iconOff) return;
+            btn.classList.toggle("muted", !audioEnabled);
+            iconOn.style.display = audioEnabled ? "block" : "none";
+            iconOff.style.display = audioEnabled ? "none" : "block";
+        }
+
+        function playSynthVoice(freq, dur, type, vol, attack = 0.04) {
+            if (!synthCtx || !synthMaster || !audioEnabled) return;
+            const now = synthCtx.currentTime;
+            const osc = synthCtx.createOscillator();
+            const osc2 = synthCtx.createOscillator();
+            const filter = synthCtx.createBiquadFilter();
+            const gain = synthCtx.createGain();
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            osc2.type = "triangle";
+            osc2.frequency.setValueAtTime(freq * 1.002, now);
+
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(1650, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(vol, now + attack);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+            osc.connect(filter);
+            osc2.connect(filter);
+            filter.connect(gain);
+            gain.connect(synthMaster);
+
+            osc.start(now);
+            osc2.start(now);
+            osc.stop(now + dur + 0.05);
+            osc2.stop(now + dur + 0.05);
+        }
+
+        function startGuaranteedOrchestra() {
+            if (hasCustomAudio || ytPlayingConfirmed || !audioEnabled) return;
+            try {
+                if (!synthCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    synthCtx = new AudioCtx();
+                    synthMaster = synthCtx.createGain();
+                    synthMaster.gain.value = 0.28;
+                    synthMaster.connect(synthCtx.destination);
+                }
+                if (synthCtx.state === "suspended") {
+                    synthCtx.resume();
+                }
+                if (synthRunning) return;
+                synthRunning = true;
+
+                // Interstellar 6/8 Motif: A4-E5, B4-E5, C5-E5, D5-E5 over F2 -> G2 -> A2 -> E2
+                const motif = [
+                    { lead: 440.00, bass: 87.31, pad: 261.63 }, // A4 / F2
+                    { lead: 659.25, bass: null, pad: null }, // E5
+                    { lead: 440.00, bass: null, pad: null }, // A4
+                    { lead: 659.25, bass: null, pad: null }, // E5
+                    { lead: 440.00, bass: null, pad: null }, // A4
+                    { lead: 659.25, bass: null, pad: null }, // E5
+
+                    { lead: 493.88, bass: 98.00, pad: 293.66 }, // B4 / G2
+                    { lead: 659.25, bass: null, pad: null }, // E5
+                    { lead: 493.88, bass: null, pad: null }, // B4
+                    { lead: 659.25, bass: null, pad: null }, // E5
+                    { lead: 493.88, bass: null, pad: null }, // B4
+                    { lead: 659.25, bass: null, pad: null }, // E5
+
+                    { lead: 523.25, bass: 110.00, pad: 329.63 }, // C5 / A2
+                    { lead: 659.25, bass: null, pad: null }, // E5
+                    { lead: 523.25, bass: null, pad: null }, // C5
+                    { lead: 659.25, bass: null, pad: null }, // E5
+                    { lead: 523.25, bass: null, pad: null }, // C5
+                    { lead: 659.25, bass: null, pad: null }, // E5
+
+                    { lead: 587.33, bass: 82.41, pad: 329.63 }, // D5 / E2
+                    { lead: 659.25, bass: null, pad: null }, // E5
+                    { lead: 587.33, bass: null, pad: null }, // D5
+                    { lead: 659.25, bass: null, pad: null }, // E5
+                    { lead: 493.88, bass: null, pad: null }, // B4
+                    { lead: 659.25, bass: null, pad: null }  // E5
+                ];
+
+                const tick = () => {
+                    if (!audioEnabled || ytPlayingConfirmed) return;
+                    if (synthCtx.state === "suspended") synthCtx.resume();
+                    const note = motif[stepIdx % motif.length];
+                    playSynthVoice(note.lead, 0.72, "triangle", 0.22, 0.02);
+                    if (note.bass) {
+                        playSynthVoice(note.bass, 2.5, "sawtooth", 0.24, 0.25);
+                        playSynthVoice(note.pad, 2.4, "sine", 0.16, 0.35);
+                    }
+                    stepIdx++;
+                };
+
+                tick();
+                synthTimer = setInterval(tick, 340);
+            } catch (e) { }
+        }
+
+        function stopGuaranteedOrchestra() {
+            if (synthTimer) {
+                clearInterval(synthTimer);
+                synthTimer = null;
+            }
+            synthRunning = false;
+        }
+
+        function loadYouTubeIframeAPI() {
+            if (window.YT && window.YT.Player) {
+                initInterstellarPlayer();
+                return;
+            }
+            const tag = document.createElement("script");
+            tag.src = "https://www.youtube.com/iframe_api";
+            document.head.appendChild(tag);
+        }
+
+        window.onYouTubeIframeAPIReady = function () {
+            initInterstellarPlayer();
+        };
+
+        function initInterstellarPlayer() {
+            if (ytPlayer) return;
+            ytPlayer = new YT.Player("yt-interstellar-host", {
+                height: "1",
+                width: "1",
+                videoId: INTERSTELLAR_TRACKS[currentTrackIndex],
+                playerVars: {
+                    autoplay: 1,
+                    loop: 1,
+                    playlist: INTERSTELLAR_TRACKS.join(","),
+                    controls: 0,
+                    disablekb: 1,
+                    fs: 0,
+                    modestbranding: 1,
+                    rel: 0,
+                    playsinline: 1
+                },
+                events: {
+                    onReady: (event) => {
+                        ytReady = true;
+                        event.target.setVolume(70);
+                        if (audioEnabled) {
+                            event.target.unMute();
+                            event.target.playVideo();
+                        }
+                    },
+                    onStateChange: (event) => {
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            ytPlayingConfirmed = true;
+                            stopGuaranteedOrchestra();
+                        } else if (event.data === YT.PlayerState.ENDED && audioEnabled) {
+                            event.target.playVideo();
+                        }
+                    },
+                    onError: () => {
+                        currentTrackIndex = (currentTrackIndex + 1) % INTERSTELLAR_TRACKS.length;
+                        if (ytPlayer && ytPlayer.loadVideoById) {
+                            ytPlayer.loadVideoById(INTERSTELLAR_TRACKS[currentTrackIndex]);
+                        }
+                        startGuaranteedOrchestra();
+                    }
+                }
+            });
+        }
+
+        function unlockAudioOnGesture() {
+            if (!audioEnabled) return;
+            if (hasCustomAudio) {
+                playCustomAudioElement();
+                return;
+            }
+            if (ytReady && ytPlayer) {
+                try {
+                    ytPlayer.unMute();
+                    ytPlayer.setVolume(70);
+                    if (ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+                        ytPlayer.playVideo();
+                    }
+                } catch (e) { }
+            }
+            // Guarantee immediate sound while YouTube buffers or if iframe blocks YouTube
+            setTimeout(() => {
+                if (audioEnabled && !hasCustomAudio && !ytPlayingConfirmed) {
+                    startGuaranteedOrchestra();
+                }
+            }, 250);
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            updateSpeakerUI();
+
+            if (audioEnabled) {
+                if (hasCustomAudio) {
+                    playCustomAudioElement();
+                    showToast("Custom Audio On");
+                    return;
+                }
+                if (ytReady && ytPlayer) {
+                    try {
+                        ytPlayer.unMute();
+                        ytPlayer.setVolume(70);
+                        ytPlayer.playVideo();
+                    } catch (e) { }
+                }
+                setTimeout(() => {
+                    if (audioEnabled && !hasCustomAudio && !ytPlayingConfirmed) {
+                        startGuaranteedOrchestra();
+                    }
+                }, 250);
+                showToast("Hans Zimmer — Interstellar Audio On");
+            } else {
+                pauseCustomAudioElement();
+                stopGuaranteedOrchestra();
+                if (ytReady && ytPlayer) {
+                    try { ytPlayer.pauseVideo(); } catch (e) { }
+                }
+                showToast("Audio Muted");
+            }
+        }
+
+        /* ==================== SYSTEMS RENDERER & MODAL ==================== */
+        let activeProject = null;
+
+        function renderProjects(filter = "all") {
+            const grid = document.getElementById("projects-grid");
+            if (!grid) return;
+            const items = filter === "all"
+                ? PORTFOLIO_DATA.projects
+                : PORTFOLIO_DATA.projects.filter(p => p.category === filter);
+
+            grid.innerHTML = items.map(proj => `
+        <article class="gold-flow p-7 flex flex-col justify-between">
+          <span class="corner-spark tl"></span><span class="corner-spark tr"></span><span class="corner-spark bl"></span><span class="corner-spark br"></span>
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-mono-tech text-orange-400 uppercase">${proj.tag}</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-mono-tech bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">${proj.metric}</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-4">${proj.title}</h3>
+
+            <div class="space-y-2.5 text-sm mb-5">
+              <div><span class="font-mono-tech text-xs text-amber-300">PROBLEM:</span> <span class="text-slate-300">${proj.problem}</span></div>
+              <div><span class="font-mono-tech text-xs text-amber-300">ARCHITECTURE:</span> <span class="text-slate-300">${proj.architecture}</span></div>
+              <div><span class="font-mono-tech text-xs text-emerald-300">IMPACT:</span> <span class="text-slate-200 font-medium">${proj.impact}</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${proj.stack.map(t => `<span class="px-2.5 py-1 rounded-md text-[11px] font-mono-tech bg-slate-900/80 border border-amber-400/20 text-amber-200">${t}</span>`).join("")}
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button class="btn-cinema flex-1 !py-2.5 !text-xs" onclick="openProjectModal('${proj.id}')">
+                Inspect Architecture &amp; Sandbox →
+              </button>
+              <a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="btn-ghost !py-2.5 !px-4 !text-xs text-center">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+            attachCardTilt();
+        }
+
+        function filterProjects(category, btnEl) {
+            document.querySelectorAll("#project-filters .filter-pill").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            renderProjects(category);
+        }
+
+        function openProjectModal(projectId) {
+            const proj = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
+            if (!proj) return;
+            activeProject = proj;
+
+            document.getElementById("modal-proj-tag").textContent = `${proj.tag} · ${proj.metric}`;
+            document.getElementById("modal-proj-title").textContent = proj.title;
+            document.getElementById("modal-proj-summary").textContent = proj.architecture;
+            const ghLink = document.getElementById("modal-proj-github");
+            if (ghLink) ghLink.href = proj.github || "https://github.com/PawanRathod18";
+            document.getElementById("modal-proj-tradeoff").textContent = proj.tradeoff;
+            document.getElementById("modal-endpoint-label").textContent = proj.endpoint;
+            document.getElementById("modal-req-json").textContent = JSON.stringify(proj.sampleReq, null, 2);
+            document.getElementById("modal-res-json").textContent = JSON.stringify(proj.sampleRes, null, 2);
+            document.getElementById("modal-latency-badge").textContent = "32 ms";
+
+            const pipeGrid = document.getElementById("modal-pipeline-grid");
+            pipeGrid.innerHTML = proj.pipeline.map(node => `
+        <div class="p-3.5 rounded-xl bg-slate-900/85 border border-amber-400/25">
+          <div class="text-[11px] font-mono-tech text-orange-400">${node.step}</div>
+          <div class="font-bold text-white text-sm mt-0.5">${node.label}</div>
+          <div class="text-xs text-slate-400 mt-1">${node.detail}</div>
+        </div>
+      `).join("");
+
+            document.getElementById("project-modal").classList.add("open");
+        }
+
+        function closeProjectModal() {
+            document.getElementById("project-modal").classList.remove("open");
+        }
+
+        function runSandboxInference() {
+            if (!activeProject) return;
+            const ms = Math.floor(24 + Math.random() * 21);
+            document.getElementById("modal-latency-badge").textContent = `${ms} ms · 200 OK`;
+            const cloned = JSON.parse(JSON.stringify(activeProject.sampleRes));
+            cloned.inference_id = "inf_" + Math.random().toString(36).substring(2, 9);
+            document.getElementById("modal-res-json").textContent = JSON.stringify(cloned, null, 2);
+            showToast(`Executed ${activeProject.endpoint} (${ms} ms)`);
+        }
+
+        function openResumeModal() {
+            document.getElementById("resume-modal").classList.add("open");
+        }
+
+        function closeResumeModal() {
+            document.getElementById("resume-modal").classList.remove("open");
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById("contact-name").value.trim();
+            const email = document.getElementById("contact-email").value.trim();
+            const msg = document.getElementById("contact-msg").value.trim();
+            const subject = encodeURIComponent(`AI/ML Opportunity from ${name}`);
+            const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+            window.location.href = `mailto:rathodpawan1224@gmail.com?subject=${subject}&body=${body}`;
+            showToast("Launching email client to rathodpawan1224@gmail.com");
+        }
+
+        /* ==================== 3D PLANETARY SOLAR SYSTEM ==================== */
+        let hoveredPlanetKey = null;
+        let selectedPlanetKey = "aiml";
+        const planetElements = {};
+        const planetTerminators = {};
+        const planetTrails = {};
+
+        function initSolarSystem() {
+            const layer = document.getElementById("solar-planets-layer");
+            const fxCanvas = document.getElementById("solar-fx-canvas");
+            const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
+            if (!layer) return;
+            layer.innerHTML = "";
+
+            // Subtle Asteroid Belt Particles between Middle and Outer Orbits
+            const asteroids = Array.from({ length: 68 }, () => ({
+                angle: Math.random() * Math.PI * 2,
+                radiusFactor: 214 + (Math.random() - 0.5) * 14,
+                speed: 0.0014 + Math.random() * 0.0012,
+                size: 0.8 + Math.random() * 1.1,
+                alpha: 0.22 + Math.random() * 0.35
+            }));
+
+            Object.entries(PORTFOLIO_DATA.planets).forEach(([key, p]) => {
+                if (key === "aiml") return;
+                planetTrails[key] = [];
+                p.moonAngle = Math.random() * Math.PI * 2;
+                const node = document.createElement("div");
+                node.className = "planet-node";
+                node.dataset.key = key;
+
+                const titleName = p.title.split("+")[0].split("&")[0].trim();
+                node.innerHTML = `
+          <div class="planet-sphere" style="width:${p.size}px; height:${p.size}px; background:${p.color}; --planet-glow:${p.glow || 'rgba(255,157,66,0.5)'};">
+            <span class="planet-terminator"></span>
+            <span class="planet-atmosphere"></span>
+            ${p.hasRing ? '<span class="planet-ring"></span>' : ""}
+          </div>
+          <span class="planet-label">${titleName}</span>
+        `;
+
+                node.addEventListener("mouseenter", () => {
+                    hoveredPlanetKey = key;
+                    selectPlanet(key);
+                });
+                node.addEventListener("mouseleave", () => { if (hoveredPlanetKey === key) hoveredPlanetKey = null; });
+                node.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    selectPlanet(key);
+                });
+
+                layer.appendChild(node);
+                planetElements[key] = node;
+                planetTerminators[key] = node.querySelector(".planet-terminator");
+            });
+
+            function animateSolar() {
+                const stage = document.getElementById("solar-stage");
+                if (stage) {
+                    const w = stage.clientWidth;
+                    const h = stage.clientHeight;
+                    const cx = w / 2;
+                    const cy = h / 2;
+                    const scaleFactor = Math.min(1, w / 560);
+
+                    const r1 = document.getElementById("orbit-ring-1");
+                    const r2 = document.getElementById("orbit-ring-2");
+                    const r3 = document.getElementById("orbit-ring-3");
+                    if (r1) { r1.style.width = `${230 * scaleFactor}px`; r1.style.height = `${230 * scaleFactor * 0.8}px`; }
+                    if (r2) { r2.style.width = `${370 * scaleFactor}px`; r2.style.height = `${370 * scaleFactor * 0.8}px`; }
+                    if (r3) { r3.style.width = `${500 * scaleFactor}px`; r3.style.height = `${500 * scaleFactor * 0.8}px`; }
+
+                    if (fxCanvas && fxCtx) {
+                        if (fxCanvas.width !== w || fxCanvas.height !== h) {
+                            fxCanvas.width = w;
+                            fxCanvas.height = h;
+                        }
+                        fxCtx.clearRect(0, 0, w, h);
+
+                        // Render faint realistic asteroid belt dust
+                        asteroids.forEach(ast => {
+                            ast.angle += ast.speed;
+                            const ax = cx + Math.cos(ast.angle) * ast.radiusFactor * scaleFactor;
+                            const ay = cy + Math.sin(ast.angle) * ast.radiusFactor * scaleFactor * 0.8;
+                            fxCtx.fillStyle = `rgba(253, 224, 141, ${ast.alpha})`;
+                            fxCtx.beginPath();
+                            fxCtx.arc(ax, ay, ast.size, 0, Math.PI * 2);
+                            fxCtx.fill();
+                        });
+                    }
+
+                    Object.entries(PORTFOLIO_DATA.planets).forEach(([key, p]) => {
+                        if (key === "aiml") return;
+                        const el = planetElements[key];
+                        if (!el) return;
+
+                        let speedMult = 1.0;
+                        if (hoveredPlanetKey === key) {
+                            speedMult = 0.0;
+                        } else if (hoveredPlanetKey !== null) {
+                            speedMult = 0.35;
+                        }
+
+                        p.angle += p.speed * speedMult;
+                        const rx = p.orbitRadius * scaleFactor;
+                        const ry = p.orbitRadius * scaleFactor * 0.8;
+                        const x = cx + Math.cos(p.angle) * rx;
+                        const y = cy + Math.sin(p.angle) * ry;
+
+                        // True 3D depth scaling (larger in foreground, smaller behind the Sun)
+                        const depthNorm = (Math.sin(p.angle) + 1) * 0.5;
+                        const depthScale = 0.82 + depthNorm * 0.32;
+                        el.style.left = `${x}px`;
+                        el.style.top = `${y}px`;
+                        el.style.transform = `translate(-50%, -50%) scale(${depthScale.toFixed(3)})`;
+                        el.style.zIndex = hoveredPlanetKey === key || selectedPlanetKey === key ? 34 : Math.round(8 + depthNorm * 22);
+
+                        // Rotate each planet's day/night terminator shadow so the lit side always faces the Sun
+                        const termEl = planetTerminators[key];
+                        if (termEl) {
+                            const angleToSunDeg = Math.atan2(cy - y, cx - x) * (180 / Math.PI);
+                            termEl.style.transform = `rotate(${angleToSunDeg.toFixed(1)}deg)`;
+                        }
+
+                        // Orbiting Satellite Moon rendered on canvas for realism
+                        if (fxCtx && p.hasMoon) {
+                            p.moonAngle += 0.032 * (speedMult === 0 ? 0.4 : 1);
+                            const moonDist = (p.size * 0.78 + 10) * depthScale;
+                            const mx = x + Math.cos(p.moonAngle) * moonDist;
+                            const my = y + Math.sin(p.moonAngle) * moonDist * 0.65;
+                            fxCtx.fillStyle = "rgba(226, 232, 240, 0.88)";
+                            fxCtx.beginPath();
+                            fxCtx.arc(mx, my, 2.3 * depthScale, 0, Math.PI * 2);
+                            fxCtx.fill();
+                        }
+
+                        // Subtle orbital trajectory wake
+                        const trail = planetTrails[key];
+                        trail.push({ x, y });
+                        if (trail.length > 18) trail.shift();
+
+                        if (fxCtx && trail.length > 2) {
+                            for (let i = 1; i < trail.length; i++) {
+                                const ratio = i / trail.length;
+                                fxCtx.strokeStyle = `rgba(245, 185, 66, ${ratio * 0.18})`;
+                                fxCtx.lineWidth = ratio * 1.8;
+                                fxCtx.beginPath();
+                                fxCtx.moveTo(trail[i - 1].x, trail[i - 1].y);
+                                fxCtx.lineTo(trail[i].x, trail[i].y);
+                                fxCtx.stroke();
+                            }
+                        }
+                    });
+                }
+                requestAnimationFrame(animateSolar);
+            }
+
+            animateSolar();
+        }
+
+        function selectPlanet(key) {
+            const data = PORTFOLIO_DATA.planets[key];
+            if (!data) return;
+            selectedPlanetKey = key;
+
+            Object.entries(planetElements).forEach(([k, el]) => {
+                el.classList.toggle("selected", k === key);
+            });
+
+            const badgeEl = document.getElementById("insp-badge");
+            const titleEl = document.getElementById("insp-title");
+            const descEl = document.getElementById("insp-desc");
+            const projEl = document.getElementById("insp-projects");
+
+            if (badgeEl) badgeEl.textContent = data.badge;
+            if (titleEl) titleEl.textContent = data.title;
+            if (descEl) descEl.textContent = data.desc;
+            if (projEl) {
+                projEl.innerHTML = data.projects
+                    .map(pr => `<span class="px-3 py-1 rounded-lg text-xs font-mono-tech bg-amber-500/15 border border-amber-400/30 text-amber-200">${pr}</span>`)
+                    .join("");
+            }
+        }
+
+        /* ==================== 3D CARD TILT & CORNER GLOW ==================== */
+        function attachCardTilt() {
+            document.querySelectorAll(".gold-flow").forEach(card => {
+                if (card.dataset.tiltBound) return;
+                card.dataset.tiltBound = "1";
+                if (!card.querySelector(".card-sheen")) {
+                    const sheen = document.createElement("span");
+                    sheen.className = "card-sheen";
+                    card.appendChild(sheen);
+                }
+                card.addEventListener("mousemove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty("--mx", `${x}px`);
+                    card.style.setProperty("--my", `${y}px`);
+                    const rx = ((y / rect.height) - 0.5) * -4;
+                    const ry = ((x / rect.width) - 0.5) * 4;
+                    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+                });
+                card.addEventListener("mouseleave", () => {
+                    card.style.transform = "";
+                });
+            });
+        }
+
+        /* ==================== COSMIC STARFIELD + 3D GLOBE + SHOOTING STARS ==================== */
+        function initCosmicGlobeBackground() {
+            const canvas = document.getElementById("neural-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+
+            window.addEventListener("resize", () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+
+            // 180 Decent, Tasteful Twinkling Stars across all pages
+            const starColors = ["#ffffff", "#fff8dc", "#fde08d", "#fed7aa"];
+            const stars = Array.from({ length: 180 }, () => {
+                const isSparkler = Math.random() > 0.82;
+                return {
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: isSparkler ? (0.95 + Math.random() * 1.0) : (0.4 + Math.random() * 0.8),
+                    phase: Math.random() * Math.PI * 2,
+                    speed: isSparkler ? (0.018 + Math.random() * 0.025) : (0.008 + Math.random() * 0.016),
+                    vx: (Math.random() - 0.5) * 0.1,
+                    vy: (Math.random() - 0.5) * 0.1,
+                    color: starColors[Math.floor(Math.random() * starColors.length)],
+                    sparkle: isSparkler
+                };
+            });
+
+            // Shooting Stars / Meteors
+            const meteors = [];
+            function spawnMeteor() {
+                meteors.push({
+                    x: Math.random() * w * 0.9,
+                    y: Math.random() * h * 0.45,
+                    vx: 6 + Math.random() * 5.5,
+                    vy: 3 + Math.random() * 3.2,
+                    life: 1.0,
+                    len: 90 + Math.random() * 70
+                });
+            }
+            setInterval(() => { if (meteors.length < 3) spawnMeteor(); }, 3400);
+
+            // 3D Wireframe Globe Vertices
+            const globeNodes = [];
+            const latSteps = 8, lonSteps = 14;
+            for (let i = 1; i < latSteps; i++) {
+                const phi = (i / latSteps) * Math.PI;
+                for (let j = 0; j < lonSteps; j++) {
+                    const theta = (j / lonSteps) * Math.PI * 2;
+                    globeNodes.push({
+                        x: Math.sin(phi) * Math.cos(theta),
+                        y: Math.cos(phi),
+                        z: Math.sin(phi) * Math.sin(theta)
+                    });
+                }
+            }
+
+            let rotY = 0;
+
+            function drawBackground() {
+                ctx.clearRect(0, 0, w, h);
+
+                // Deep Space Gradient
+                const bgGrad = ctx.createRadialGradient(w * 0.72, h * 0.28, 40, w * 0.5, h * 0.5, Math.max(w, h));
+                bgGrad.addColorStop(0, "rgba(255, 123, 28, 0.09)");
+                bgGrad.addColorStop(0.45, "rgba(15, 22, 40, 0.55)");
+                bgGrad.addColorStop(1, "rgba(8, 11, 20, 0.98)");
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Draw Subtle, Decent Twinkling Stars
+                stars.forEach(s => {
+                    s.x = (s.x + s.vx + w) % w;
+                    s.y = (s.y + s.vy + h) % h;
+                    s.phase += s.speed;
+                    const pulse = (Math.sin(s.phase) + 1) * 0.5;
+                    const alpha = 0.18 + 0.62 * pulse;
+
+                    ctx.save();
+                    ctx.globalAlpha = alpha;
+
+                    // Soft subtle glow for occasional accent stars
+                    if (s.sparkle && pulse > 0.6) {
+                        const haloR = s.r * 2.6;
+                        const halo = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, haloR);
+                        halo.addColorStop(0, s.color);
+                        halo.addColorStop(0.5, "rgba(253, 224, 141, 0.14)");
+                        halo.addColorStop(1, "rgba(255, 157, 66, 0)");
+                        ctx.fillStyle = halo;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, haloR, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // Core star dot
+                    ctx.fillStyle = s.color;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Delicate micro-sparkle glint
+                    if (s.sparkle && pulse > 0.78) {
+                        const sp = s.r * (1.8 + pulse * 1.6);
+                        ctx.strokeStyle = s.color;
+                        ctx.lineWidth = 0.65;
+                        ctx.beginPath();
+                        ctx.moveTo(s.x - sp, s.y);
+                        ctx.lineTo(s.x + sp, s.y);
+                        ctx.moveTo(s.x, s.y - sp);
+                        ctx.lineTo(s.x, s.y + sp);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                });
+
+                // Draw Shooting Stars
+                for (let i = meteors.length - 1; i >= 0; i--) {
+                    const m = meteors[i];
+                    m.x += m.vx;
+                    m.y += m.vy;
+                    m.life -= 0.018;
+                    if (m.life <= 0) {
+                        meteors.splice(i, 1);
+                        continue;
+                    }
+                    const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 10, m.y - m.vy * 10);
+                    grad.addColorStop(0, `rgba(255, 232, 163, ${m.life})`);
+                    grad.addColorStop(1, "rgba(255, 123, 28, 0)");
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(m.x, m.y);
+                    ctx.lineTo(m.x - m.vx * 10, m.y - m.vy * 10);
+                    ctx.stroke();
+                }
+
+                // Rotating 3D Wireframe Globe
+                rotY += 0.0032;
+                const radius = Math.min(w, h) * 0.27;
+                const gx = w * 0.78;
+                const gy = h * 0.44;
+                const cosY = Math.cos(rotY);
+                const sinY = Math.sin(rotY);
+
+                const projected = globeNodes.map(n => {
+                    const x1 = n.x * cosY - n.z * sinY;
+                    const z1 = n.z * cosY + n.x * sinY;
+                    const scale = 1 / (1 - z1 * 0.28);
+                    return {
+                        px: gx + x1 * radius * scale,
+                        py: gy + n.y * radius * scale,
+                        z: z1
+                    };
+                });
+
+                ctx.strokeStyle = "rgba(245, 185, 66, 0.11)";
+                ctx.lineWidth = 0.8;
+                for (let i = 0; i < projected.length; i++) {
+                    for (let j = i + 1; j < projected.length; j++) {
+                        const dx = projected[i].px - projected[j].px;
+                        const dy = projected[i].py - projected[j].py;
+                        if (dx * dx + dy * dy < 3200) {
+                            ctx.beginPath();
+                            ctx.moveTo(projected[i].px, projected[i].py);
+                            ctx.lineTo(projected[j].px, projected[j].py);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                projected.forEach(p => {
+                    ctx.fillStyle = p.z > 0 ? "rgba(255, 157, 66, 0.45)" : "rgba(245, 185, 66, 0.15)";
+                    ctx.beginPath();
+                    ctx.arc(p.px, p.py, p.z > 0 ? 2 : 1.2, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(drawBackground);
+            }
+
+            drawBackground();
+        }
+
+        /* ==================== CURSOR STARDUST SPARKLE TRAIL ==================== */
+        function initCursorSparkTrail() {
+            const canvas = document.getElementById("cursor-spark-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+            window.addEventListener("resize", () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+
+            const sparks = [];
+            window.addEventListener("mousemove", (e) => {
+                for (let i = 0; i < 2; i++) {
+                    sparks.push({
+                        x: e.clientX + (Math.random() - 0.5) * 8,
+                        y: e.clientY + (Math.random() - 0.5) * 8,
+                        vx: (Math.random() - 0.5) * 1.4,
+                        vy: (Math.random() - 0.5) * 1.4 - 0.4,
+                        size: 1.5 + Math.random() * 2,
+                        life: 1.0
+                    });
+                }
+            });
+
+            function renderSparks() {
+                ctx.clearRect(0, 0, w, h);
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const s = sparks[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.life -= 0.032;
+                    if (s.life <= 0) {
+                        sparks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = s.life;
+                    ctx.fillStyle = s.life > 0.5 ? "#fde08d" : "#ff9d42";
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                requestAnimationFrame(renderSparks);
+            }
+
+            renderSparks();
+        }
+
+        /* ==================== BOOTSTRAP ==================== */
+        window.addEventListener("load", () => {
+            try {
+                renderProjects("all");
+                initSolarSystem();
+                initCosmicGlobeBackground();
+                initCursorSparkTrail();
+                attachCardTilt();
+                updateSpeakerUI();
+
+                // Detect local 'interstellar.mp3' when you add it in VS Code; otherwise use fallback engine
+                const customEl = document.getElementById("custom-bg-audio");
+                if (customEl) {
+                    customEl.addEventListener("canplaythrough", () => {
+                        hasCustomAudio = true;
+                        stopGuaranteedOrchestra();
+                        if (audioEnabled) playCustomAudioElement();
+                    }, { once: true });
+
+                    customEl.addEventListener("error", () => {
+                        hasCustomAudio = false;
+                        loadYouTubeIframeAPI();
+                    }, { once: true });
+
+                    customEl.load();
+                } else {
+                    loadYouTubeIframeAPI();
+                }
+
+                // First-gesture audio unlock
+                ["pointerdown", "keydown", "touchstart"].forEach(evt => {
+                    window.addEventListener(evt, unlockAudioOnGesture, { passive: true });
+                });
+            } catch (err) {
+                console.error("Portfolio init error:", err);
+            }
+        });
+    </script>
+</body>
+
+</html>
